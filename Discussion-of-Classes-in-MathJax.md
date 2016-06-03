@@ -1,5 +1,3 @@
-# Discussion of Classes in MathJax
-
 ## Classes in MathJax as they are now
 
 The object-oriented programming code used in MathJax was one of the first pieces of code written for the project back in the summer of 2008.  In those days, there were not many choices for libraries to do this, and none of the ones available at the time did what I wanted, so I ended up writing my own.
