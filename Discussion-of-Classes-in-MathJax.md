@@ -252,3 +252,11 @@ const OBJECT = function (object,def,classdef) {
 
 
 The `CREATE`, `ASSIGN` and `AUGMENT` functions are for internal use.  I haven't made this into a module, which would hide those.  Note that each class gets an `Augment()` method that can be used to add new instance and class methods and properties.  The current MathJax uses that extensively, but that may be re-evaluated for version 3.
+
+In this implementation, subclasses inherit the class properties of their parent classes.  This is done via copying, not prototypal inheritance (I could not find a way to do this other than mutating the `create` function by setting the `__proto__` object, but while this works, Firefox says this has dire consequences on performance; more on that in a separate post).  So in the examples above, `ColoredPoint.getID()` can be used to get an ID for a point.  Note that, as it stands, the `Point` and `ColoredPoint` objects have two separate and unrelates sequences of numbers because both have the `n` property, and `getID()` uses `this.n`.  If you wanted the two to share the same sequence, `getID()` in `Point` could be defined as
+
+```
+    getID() {return ++Point.n}
+```
+
+so that both classes use the `n` from the `Point` object instead.  It all depends on the requirements for the id.
