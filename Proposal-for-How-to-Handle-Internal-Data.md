@@ -1,5 +1,3 @@
-# Proposal for How to Handle Internal Data #
-
 The mechanism for storing internal data is going to need to change in version 3.0.  This is partly due to the desire to make MathJax independent of the DOM, and partly due to the desire to give page authors more control over the way mathematics is processed.  There are some consequences for exposing the internal storage, however, and some decisions that will need to be made.
 
 
