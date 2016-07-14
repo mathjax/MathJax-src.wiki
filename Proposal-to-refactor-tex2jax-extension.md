@@ -64,7 +64,7 @@ The `result` is an array of objects of the form:
 }
 ```
 
-where `math` is the text string continuing the math expression, `format` indicates which of the input formats was found, `display` is true when the TeX display delimiters or Asciimath delimiters were found, and `start` and `end` give the locations of the beginning and ending of the math within the array of strings.  The `index` is the index of the string in the array, and `char` is the position within the string.
+where `math` is the text string containing the math expression, `format` indicates which of the input formats was found, `display` is true when the TeX display delimiters or Asciimath delimiters were found, and `start` and `end` give the locations of the beginning and ending of the math within the array of strings.  The `index` is the index of the string in the array, and `char` is the position within the string.
 
 **Note:** This object may need to be augmented later to include values like the line-break width (if line breaking is in effect), and the em and ex sizes of the surrounding font.  
 
@@ -101,7 +101,7 @@ where `document` is an HTML document body (or perhaps just an HTML fragment), an
   }
 ```
 
-where `skipTags` is an array of tag names that are *not* searched for math (e.g., `["script","no script","style","object","embed","iframe","pre","code"]`), `ignoreClass` and `processClass` give regular expressions for class names that indicate when an element should be ignored or scanned for math, `TeX` and `AsciiMath` give objects like those described in `FindMath()` above to control searching to TeX and AsciiMath delimiters, and `MathML` is a similar object that controls the search of MathML nodes in the DOM. 
+where `skipTags` is an array of tag names that are *not* searched for math (e.g., `["script","noscript","style","object","embed","iframe","pre","code"]`), `ignoreClass` and `processClass` give regular expressions for class names that indicate when an element should be ignored or scanned for math, `TeX` and `AsciiMath` give objects like those described in `FindMath()` above to control searching to TeX and AsciiMath delimiters, and `MathML` is a similar object that controls the search of MathML nodes in the DOM. 
 
 The `result` is an array of the following:
 
@@ -129,7 +129,7 @@ Locating the strings could be done by a function `FindTextInHTML()` that produce
 Finding Math in Markdown
 ------------------------
 
-For finding math within a Markdow document, there should be a wrapper function, `FindMathInMarkdown()` that locates the get strings in the document and calls `FundMath()` to identify the mathematics within those strings.
+For finding math within a Markdown document, there should be a wrapper function, `FindMathInMarkdown()` that locates the text strings in the document and calls `FundMath()` to identify the mathematics within those strings.
 
 ```
 result = FindMathInMarkdown(string,{options})
