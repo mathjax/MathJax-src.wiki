@@ -6,6 +6,12 @@ First, clone the repo
 $ git clone git@github.com:mathjax/mathjax-v3.git
 ```
 
+and grab a recent branch, e.g.,
+
+```
+$ git checkout munderover-support
+```
+
 Next, install the dependencies (i.e., typescript)
 
 ```
@@ -18,31 +24,32 @@ and compile typescript to JavaScript
 $ npx tsc
 ```
 
-Now install webpack 3 and the latest uglify plugin (since I had trouble with the built-in one)
+Now install webpack (tested using v3.6.0)
 
 ```
-$ npm install webpack uglifyjs-webpack-plugin@1.0.0-beta.1
+$ npm install webpack 
 ```
 
 Create your first demo file `main.js`
 
 ```js
-// the main thing
+// the MathJax core
 const MathJax = require("./mathjax3/mathjax.js").MathJax
-// handler for HTML documents
-require("./mathjax3/handlers/html.js");
 // MathML input
 const MathML = require("./mathjax3/input/mathml.js").MathML;
 // HTML output
 const CHTML = require("./mathjax3/output/chtml.js").CHTML;
 
-// initiliaze mathjax with the document
+// handler for HTML documents
+const HTMLHandler = require("./mathjax3/handlers/html/HTMLHandler.js").HTMLHandler;
+MathJax.handlers.register(new HTMLHandler());
+
+// initialize mathjax with with a DOM document (e.g., browser, jsdom); other documents are possible
 const html = MathJax.document(document, {
     InputJax: new MathML(),
     OutputJax: new CHTML()
 });
 
-// simple loader + timer
 window.addEventListener("load", function () {
     console.time('wrapper');
     // process the document
@@ -53,6 +60,7 @@ window.addEventListener("load", function () {
         .updateDocument();
     console.timeEnd('wrapper');
 });
+
 ```
 
 Now we create a simple webpack configuration `webpack-config.js`:
@@ -78,7 +86,7 @@ and run webpack
 $ npx webpack
 ```
 
-now create your webpage
+Finally, create your sample page.
 
 ```html
 <!DOCTYPE html>
@@ -145,4 +153,4 @@ now create your webpage
 </html>
 ```
 
-And open it in your browser of choice.
+And open it in your browser of choice!
