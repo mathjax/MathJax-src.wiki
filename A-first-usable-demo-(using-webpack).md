@@ -41,7 +41,7 @@ $ npx tsc
 Note: npx is part of npm v5.2.0 and above.
 
 
-## 6. Create `main.js`
+## 6. create `main.js`
 
 A basic setup to convert client-side (with some timing code).
 
@@ -76,7 +76,7 @@ window.addEventListener("load", function () {
 
 ```
 
-## 7. Configure webpack
+## 7. configure webpack
 
 Create a simple webpack configuration `webpack-config.js`:
 
@@ -176,6 +176,6 @@ Open the page in your browser of choice.
 
 You can check the browser console for the timer result and run a performance profile to dig deeper.
 
-## Misc
+## Misc.
 
 * the HTML output expects fonts in `./mathjax2/css/` for now.
