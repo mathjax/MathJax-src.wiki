@@ -41,7 +41,7 @@ $ npx tsc
 Note: npx is part of npm v5.2.0 and above.
 
 
-## 6. create `main.js`
+## 6. create `test.js`
 
 A basic setup to convert client-side (with some timing code).
 
@@ -84,7 +84,7 @@ Create a simple webpack configuration `webpack-config.js`:
 const Uglify = require("uglifyjs-webpack-plugin");
 
 module.exports = {
-    entry: './main.js',
+    entry: './test.js',
     output: {
         path: __dirname,
         filename: 'dist.js'
