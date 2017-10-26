@@ -2,10 +2,10 @@ Here's a quick start guide for building a first demo with v3.
 
 If you have questions, please file an issue.
 
-## 1. clone the repo
+## 1. clone the repo and change directory
 
 ```
-$ git clone git@github.com:mathjax/mathjax-v3.git
+$ git clone git@github.com:mathjax/mathjax-v3.git && cd mathjax-v3
 ```
 
 ## 2. grab a recent branch
