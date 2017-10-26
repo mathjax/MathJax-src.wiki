@@ -1,36 +1,49 @@
-As per the 2017-09 TC meeting, here's a quick start guide for building a first demo with v3.
+Here's a quick start guide for building a first demo with v3.
 
-First, clone the repo
+If you have questions, please file an issue.
+
+## 1. clone the repo
 
 ```
 $ git clone git@github.com:mathjax/mathjax-v3.git
 ```
 
-and grab a recent branch, e.g.,
+## 2. grab a recent branch
 
 ```
-$ git checkout munderover-support
+$ git checkout stretchy-cells
 ```
 
-Next, install the dependencies (i.e., typescript)
+Note: check for newer branches or wait until all code review is done.
+
+## 3. install dependencies
 
 ```
 $ npm install
 ```
 
-and compile typescript to JavaScript
+Note: NodeJS v6 or later is required for building a distribution.
 
-```
-$ npx tsc
-```
-
-Now install webpack (tested using v3.6.0)
+## 4. install webpack
 
 ```
 $ npm install webpack 
 ```
 
-Create your first demo file `main.js`
+Note: tested with webpack v3.6.0.
+
+## 5. compile TypeScript to JavaScript
+
+```
+$ npx tsc
+```
+
+Note: npx is part of npm v5.2.0 and above.
+
+
+## 6. Create `main.js`
+
+A basic setup to convert client-side (with some timing code).
 
 ```js
 // the MathJax core
@@ -63,7 +76,9 @@ window.addEventListener("load", function () {
 
 ```
 
-Now we create a simple webpack configuration `webpack-config.js`:
+## 7. Configure webpack
+
+Create a simple webpack configuration `webpack-config.js`:
 
 ```javascript
 const Uglify = require("uglifyjs-webpack-plugin");
@@ -80,13 +95,15 @@ module.exports = {
 };
 ```
 
-and run webpack
+## 8. run webpack
 
 ```
 $ npx webpack
 ```
 
-Finally, create your sample page.
+## 9. create your sample page.
+
+Finally!
 
 ```html
 <!DOCTYPE html>
@@ -153,4 +170,12 @@ Finally, create your sample page.
 </html>
 ```
 
-And open it in your browser of choice!
+## 10. done!
+
+Open the page in your browser of choice. 
+
+You can check the browser console for the timer result and run a performance profile to dig deeper.
+
+## Misc
+
+* the HTML output expects fonts in `./mathjax2/css/` for now.
