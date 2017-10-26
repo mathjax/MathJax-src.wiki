@@ -78,7 +78,7 @@ window.addEventListener("load", function () {
 
 ## 7. configure webpack
 
-Create a simple webpack configuration `webpack-config.js`:
+Create a simple webpack configuration `webpack.config.js`:
 
 ```javascript
 const Uglify = require("uglifyjs-webpack-plugin");
