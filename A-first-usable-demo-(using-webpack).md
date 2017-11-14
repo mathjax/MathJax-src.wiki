@@ -1,3 +1,5 @@
+**Update** check out https://github.com/mathjax/mj3-demos for pre-build distributions.
+
 Here's a quick start guide for building a first demo with v3.
 
 If you have questions, please file an issue.
