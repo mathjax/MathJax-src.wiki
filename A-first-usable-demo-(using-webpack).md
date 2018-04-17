@@ -8,18 +8,10 @@ If you have questions, please file an issue.
 ## 1. clone the repo and change directory
 
 ```
-$ git clone git@github.com:mathjax/mathjax-v3.git && cd mathjax-v3
+$ git clone --branch alpha https://github.com/mathjax/mathjax-v3.git && cd mathjax-v3
 ```
 
-## 2. grab a recent branch
-
-```
-$ git checkout stretchy-cells
-```
-
-Note: check for newer branches or wait until all code review is done.
-
-## 3. install dependencies
+## 2. install dependencies
 
 ```
 $ npm install
@@ -27,7 +19,7 @@ $ npm install
 
 Note: NodeJS v6 or later is required for building a distribution.
 
-## 4. install webpack
+## 3. install webpack
 
 ```
 $ npm install webpack 
@@ -35,7 +27,7 @@ $ npm install webpack
 
 Note: tested with webpack v3.6.0.
 
-## 5. compile TypeScript to JavaScript
+## 4. compile TypeScript to JavaScript
 
 ```
 $ npx tsc
@@ -43,8 +35,7 @@ $ npx tsc
 
 Note: npx is part of npm v5.2.0 and above.
 
-
-## 6. create `test.js`
+## 5. create `test.js`
 
 A basic setup to convert client-side (with some timing code).
 
@@ -55,15 +46,18 @@ const MathJax = require("./mathjax3/mathjax.js").MathJax
 const MathML = require("./mathjax3/input/mathml.js").MathML;
 // HTML output
 const CHTML = require("./mathjax3/output/chtml.js").CHTML;
+// Use browser DOM
+const adaptor = require("./mathjax3/adaptors/browserAdaptor").browserAdaptor();
+// Register the HTML document handler
+require("./mathjax3/handlers/html.js").RegisterHTMLHandler(adaptor());
 
-// handler for HTML documents
-const HTMLHandler = require("./mathjax3/handlers/html/HTMLHandler.js").HTMLHandler;
-MathJax.handlers.register(new HTMLHandler());
 
-// initialize mathjax with with a DOM document (e.g., browser, jsdom); other documents are possible
+// initialize mathjax with with the browser DOM document; other documents are possible
 const html = MathJax.document(document, {
     InputJax: new MathML(),
-    OutputJax: new CHTML()
+    OutputJax: new CHTML({
+        fontURL: 'https://cdn.rawgit.com/mathjax/mathjax-v3/3.0.0-alpha.4/mathjax2/css/'
+    })
 });
 
 window.addEventListener("load", function () {
@@ -79,11 +73,12 @@ window.addEventListener("load", function () {
 
 ```
 
-## 7. configure webpack
+## 6. configure webpack
 
 Create a simple webpack configuration `webpack.config.js`:
 
 ```javascript
+const webpack = require('webpack');
 const Uglify = require("uglifyjs-webpack-plugin");
 
 module.exports = {
@@ -93,18 +88,28 @@ module.exports = {
         filename: 'dist.js'
     },
     plugins: [
-        new Uglify()
+        new Uglify({
+            uglifyOptions: {
+                ie8: true
+            }
+        }),
+        new webpack.NormalModuleReplacementPlugin(
+            /AsyncLoad\.js/,
+            function (resource) {
+                resource.request = resource.request.replace(/AsyncLoad/,"AsyncLoad-disabled");
+            }
+        )
     ]
 };
 ```
 
-## 8. run webpack
+## 7. run webpack
 
 ```
 $ npx webpack
 ```
 
-## 9. create your sample page.
+## 8. create your sample page.
 
 Finally!
 
@@ -115,6 +120,7 @@ Finally!
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
   <title>Testing MathJax v3 setup</title>
+  <script src="https://cdn.polyfill.io/v2/polyfill.min.js"></script>
   <script src="dist.js"></script>
 </head>
 <body>
@@ -173,12 +179,8 @@ Finally!
 </html>
 ```
 
-## 10. done!
+## 9. done!
 
 Open the page in your browser of choice. 
 
 You can check the browser console for the timer result and run a performance profile to dig deeper.
-
-## Misc.
-
-* the HTML output expects fonts in `./mathjax2/css/` for now.
