@@ -49,7 +49,7 @@ const CHTML = require("./mathjax3/output/chtml.js").CHTML;
 // Use browser DOM
 const adaptor = require("./mathjax3/adaptors/browserAdaptor").browserAdaptor();
 // Register the HTML document handler
-require("./mathjax3/handlers/html.js").RegisterHTMLHandler(adaptor());
+require("./mathjax3/handlers/html.js").RegisterHTMLHandler(adaptor);
 
 
 // initialize mathjax with with the browser DOM document; other documents are possible
