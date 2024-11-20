@@ -1,4 +1,3 @@
-# WebWorker setup
 
 For a general introduction see the [WhatWG document](https://html.spec.whatwg.org/multipage/workers.html).
 
